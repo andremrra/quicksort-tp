@@ -1,7 +1,23 @@
 # TP – Estudo comparativo de versões do Quicksort
 
 Projeto e Análise de Algoritmos. Três versões do Quicksort em C, um programa de experimentos com
-menu interativo e um script que gera os gráficos.
+menu interativo e um script que gera os gráficos para o artigo.
+
+Autor: André Luiz Santos Moreira da Silva
+
+## Reproduzir os resultados do artigo
+
+Os dados usados no artigo estão em `resultados/` (`benchmark.csv`, `calibracao.csv` e a saída do
+programa). Para gerar tudo de novo, com Windows/PowerShell, GCC (MinGW-W64) e Python 3 com matplotlib:
+
+```powershell
+mingw32-make
+.\quicksort_tp.exe tudo --repeticoes 20
+python scripts\graficos.py
+```
+
+Os tempos mudam um pouco de uma máquina para outra; as contagens de comparações e movimentações são
+exatas e se repetem (mesma semente). Os gráficos são gerados desses CSVs.
 
 | Versão | Função | Pivô | Insertion Sort |
 |---|---|---|---|
@@ -23,10 +39,12 @@ src/
   experimentos.c/.h calibração de M, experimento completo, comparações, demonstração
   menu.c/.h         menu interativo
   main.c            linha de comando
-scripts/graficos.py gráficos a partir dos CSVs (matplotlib)
-tests/              testes de correção
-dados/              arquivo de exemplo para a defesa
-graficos/           gráficos gerados (PNG e PDF)
+scripts/graficos.py     gráficos a partir dos CSVs (matplotlib)
+extras/balanceamento.c  mede o equilíbrio das partições (pivô central x mediana de três)
+tests/                  testes de correção
+dados/                  arquivo de exemplo para a defesa
+resultados/             CSVs e saída da execução usada nos resultados
+graficos/               gráficos gerados (PNG e PDF)
 ```
 
 ## Compilar
@@ -37,12 +55,16 @@ Precisa de um compilador C (gcc/MinGW-w64) e, para os gráficos, de Python 3 com
 mingw32-make            # gera quicksort_tp.exe
 mingw32-make teste      # testes de correção
 python -m pip install matplotlib
-```No Linux/macOS use `make` no lugar de `mingw32-make`. Sem make:
+```
+
+No Linux/macOS use `make` no lugar de `mingw32-make`. Sem make:
 
 ```sh
 gcc -std=c11 -O2 -Wall -Wextra src/*.c -o quicksort_tp -lm
 # Windows/MinGW: acrescente -Wl,--stack,268435456  (pilha maior, veja "Pilha")
 ```
+
+> Registre no artigo as opções de compilação usadas (`-O2` por padrão).
 
 No VS Code: `Ctrl+Shift+B` compila, a tarefa **testar** roda os testes, **abrir menu** executa o
 programa e **gerar graficos** cria as imagens. F5 depura.
@@ -119,7 +141,7 @@ para um lado só, então blocos de chaves iguais degradam: resultado a discutir 
 (aleatório, repetidos, ordenado e inverso; n = 2000, 20000 e 100000; semente derivada diferente), sem o
 pior caso e sem reaproveitar tamanhos e sementes do experimento final. Em cada caso usa-se o **menor
 tempo entre as repetições**, que não é distorcido por travamentos isolados do sistema (uma média com um
-único pico chegou a trocar o M escolhido). Cada caso é dividido pelo tempo do melhor M daquele caso, e
+único pico distorceu um dos casos). Cada caso é dividido pelo tempo do melhor M daquele caso, e
 vence o M de menor média dessas razões. O mesmo M vale para (b) e (c). Quando dois valores ficam muito
 próximos (ex.: 20 e 30), a diferença está dentro do ruído: mencione isso no artigo.
 
@@ -140,7 +162,12 @@ posição).
 
 No pior caso a recursão tem profundidade próxima de n. No Windows a pilha padrão é de 1 MB, e n = 50 000
 pode estourá-la; o `Makefile` já amplia a pilha para 256 MB. Em Linux/macOS use `ulimit -s unlimited` se
-precisar. Se ainda houver estouro ou tempo excessivo, sem omitir o resultado.
+precisar. Se ainda houver estouro ou tempo excessivo, registre no artigo e repita com tamanhos menores
+(`--tamanhos`), sem omitir o resultado.
+
+## Ambiente para o artigo
+
+O programa imprime compilador e arquitetura. Complete com processador, memória e sistema operacional:
 
 ```powershell
 Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores
