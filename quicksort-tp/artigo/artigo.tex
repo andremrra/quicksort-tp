@@ -11,8 +11,8 @@
 
 \author{André Luiz Santos Moreira da Silva\inst{1}}
 
-\address{[Nome da instituição], [Cidade, UF], Brasil
-  \email{[e-mail do autor]}
+\address{[Pontifícia Universidade Católica de Minas Gerais], [Belo Horizonte, MG], Brasil
+  \email{[andremoreiradasilva95@gmail.com]}
 }
 
 \begin{document}
@@ -62,11 +62,11 @@ médio. Na prática, essas constantes decidem o tempo de execução. Resta saber
 quanto cada mudança ajuda, para quais entradas, e se alguma delas piora o
 resultado.
 
-Neste trabalho implementamos em C três versões do Quicksort (tradicional,
-híbrida e híbrida com mediana de três) e as comparamos em cinco tipos de
+Neste trabalho foi implementado em C três versões do Quicksort (tradicional,
+híbrida e híbrida com mediana de três) e comparado em cinco tipos de
 entrada. O objetivo é relacionar o que a teoria prevê com o que medimos:
 tempo de execução, número de comparações e número de movimentações de
-elementos. Também mostramos como escolhemos, por meio de testes, o tamanho
+elementos. Também mostrou-se como foi definido, por meio de testes, o tamanho
 $M$ abaixo do qual o Insertion Sort é usado.
 
 
@@ -80,7 +80,7 @@ elementos menores que o pivô ficam de um lado e os demais ficam do outro. O
 pivô fica na sua posição final. Depois, cada lado é ordenado por uma chamada
 recursiva.
 
-Usamos o particionamento de Lomuto \cite{cormen:09}. O pivô é levado para a
+Usou-se o particionamento de Lomuto \cite{cormen:09}. O pivô é levado para a
 última posição e o vetor é percorrido uma vez, levando para o início os
 elementos menores que o pivô. Particionar um subvetor com $k$ elementos faz
 $k-1$ comparações.
