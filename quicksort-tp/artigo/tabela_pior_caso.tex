@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering
+\caption{Pior caso do Quicksort tradicional: comparações e tempo médio (ms)}
+\label{tab:piorcaso}
+\footnotesize
+\begin{tabular}{rrrrrrr}
+\hline
+ & \multicolumn{3}{c}{Comparações} & \multicolumn{3}{c}{Tempo (ms)} \\
+$n$ & Trad. & Híb. & Mediana & Trad. & Híb. & Mediana \\
+\hline
+1.000 & 499.500 & 499.300 & 250.952 & 0,173 & 0,172 & 0,092 \\
+5.000 & 12.497.500 & 12.497.300 & 6.254.952 & 4,28 & 4,32 & 2,22 \\
+10.000 & 49.995.000 & 49.994.800 & 25.009.952 & 17,88 & 16,85 & 9,09 \\
+50.000 & 1.249.975.000 & 1.249.974.800 & 625.049.952 & 426,8 & 431,4 & 215,5 \\
+\hline
+\end{tabular}
+\end{table}

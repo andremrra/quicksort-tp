@@ -1,0 +1,31 @@
+\begin{table}[ht]
+\centering
+\caption{Resultados para $n = 50.000$ (tempo: média $\pm$ desvio-padrão de 20 repetições; Prof.: profundidade máxima da recursão)}
+\label{tab:resultados}
+\footnotesize
+\begin{tabular}{llrrrr}
+\hline
+Perfil & Versão & Tempo (ms) & Comparações & Movimentações & Prof. \\
+\hline
+Aleatório & Tradicional & 3,98 $\pm$ 0,55 & 930.481 & 1.012.730 & 36 \\
+ & Híbrido & 3,42 $\pm$ 0,50 & 1.025.873 & 1.078.949 & 28 \\
+ & Híbrido com mediana & 3,54 $\pm$ 0,68 & 938.114 & 939.111 & 26 \\
+\hline
+Ordenado & Tradicional & 0,632 $\pm$ 0,234 & 684.481 & 131.068 & 16 \\
+ & Híbrido & 0,449 $\pm$ 0,190 & 591.822 & 8.188 & 12 \\
+ & Híbrido com mediana & 0,428 $\pm$ 0,136 & 595.916 & 8.188 & 12 \\
+\hline
+Inverso & Tradicional & 0,798 $\pm$ 0,155 & 706.118 & 746.212 & 20 \\
+ & Híbrido & 0,626 $\pm$ 0,092 & 986.408 & 1.008.796 & 14 \\
+ & Híbrido com mediana & 1,41 $\pm$ 0,11 & 1.651.676 & 1.911.504 & 32 \\
+\hline
+Repetidos & Tradicional & 6,24 $\pm$ 0,35 & 12.901.138 & 635.512 & 565 \\
+ & Híbrido & 6,27 $\pm$ 0,43 & 12.863.338 & 624.312 & 537 \\
+ & Híbrido com mediana & 6,55 $\pm$ 0,57 & 12.936.054 & 542.408 & 537 \\
+\hline
+Pior caso & Tradicional & 426,8 $\pm$ 8,5 & 1.249.975.000 & 199.996 & 50.000 \\
+ & Híbrido & 431,4 $\pm$ 17,6 & 1.249.974.800 & 200.090 & 49.972 \\
+ & Híbrido com mediana & 215,5 $\pm$ 8,4 & 625.049.952 & 100.150 & 24.986 \\
+\hline
+\end{tabular}
+\end{table}

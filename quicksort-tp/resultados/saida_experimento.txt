@@ -1,0 +1,103 @@
+﻿Ambiente: compilador 16.2.0, 64 bits
+Calibracao de M (Quicksort hibrido, menor tempo entre as repeticoes, em ms)
+perfil      n                M=5        M=10        M=20        M=30        M=50
+aleatorio   2000          0.0789      0.0740      0.0711      0.0689      0.0695
+aleatorio   20000         1.1639      1.1237      1.0776      1.0621      1.0447
+aleatorio   100000        6.7850      6.5887      6.3000      6.2245      6.1704
+repetidos   2000          0.0595      0.0565      0.0498      0.0483      0.0519
+repetidos   20000         1.4118      1.3956      1.4009      1.3869      1.3337
+repetidos   100000       19.8659     19.8104     19.7860     19.7779     19.7333
+ordenado    2000          0.0156      0.0136      0.0117      0.0115      0.0099
+ordenado    20000         0.1731      0.1553      0.1355      0.1361      0.1157
+ordenado    100000        1.0048      0.9333      0.8112      0.7143      0.6359
+inverso     2000          0.0187      0.0171      0.0164      0.0179      0.0206
+inverso     20000         0.2517      0.2291      0.2180      0.2140      0.2670
+inverso     100000        1.3402      1.2030      1.1354      1.2168      1.5214
+
+Pontuacao de cada M (media do tempo relativo ao melhor M de cada caso; 1.000 = ideal)
+  M = 5     1.234
+  M = 10    1.149
+  M = 20    1.068
+  M = 30    1.058
+  M = 50    1.077
+M escolhido: 30
+Calibracao gravada em calibracao.csv
+
+Experimento: M = 30, repeticoes = 20, semente = 42
+
+== Perfil: aleatorio ==
+n         algoritmo            media(ms)   desvio(ms)      comparacoes    movimentacoes    prof.     ok
+1000      tradicional             0.0518       0.0235            11608            11130       23    sim
+1000      hibrido                 0.0391       0.0147            13617            12614       16    sim
+1000      hibrido_mediana3        0.0432       0.0192            11425            11606       11    sim
+5000      tradicional             0.2811       0.0287            74732            77416       28    sim
+5000      hibrido                 0.2329       0.0147            84911            84425       19    sim
+5000      hibrido_mediana3        0.2343       0.0099            73048            77145       15    sim
+10000     tradicional             0.6140       0.0426           173856           164006       34    sim
+10000     hibrido                 0.5279       0.0368           193585           177323       28    sim
+10000     hibrido_mediana3        0.5366       0.0531           157857           163005       17    sim
+50000     tradicional             3.9818       0.5541           930481          1012730       36    sim
+50000     hibrido                 3.4210       0.4976          1025873          1078949       28    sim
+50000     hibrido_mediana3        3.5387       0.6762           938114           939111       26    sim
+
+== Perfil: ordenado ==
+n         algoritmo            media(ms)   desvio(ms)      comparacoes    movimentacoes    prof.     ok
+1000      tradicional             0.0107       0.0015             7987             2044       10    sim
+1000      hibrido                 0.0077       0.0013             6753              252        7    sim
+1000      hibrido_mediana3        0.0075       0.0012             6879              252        7    sim
+5000      tradicional             0.0529       0.0087            51822            11808       13    sim
+5000      hibrido                 0.0339       0.0062            43987             1020        9    sim
+5000      hibrido_mediana3        0.0326       0.0048            44497             1020        9    sim
+10000     tradicional             0.1042       0.0086           113631            23616       14    sim
+10000     hibrido                 0.0680       0.0051            97964             2044       10    sim
+10000     hibrido_mediana3        0.0678       0.0021            98986             2044       10    sim
+50000     tradicional             0.6323       0.2340           684481           131068       16    sim
+50000     hibrido                 0.4486       0.1905           591822             8188       12    sim
+50000     hibrido_mediana3        0.4280       0.1363           595916             8188       12    sim
+
+== Perfil: inverso ==
+n         algoritmo            media(ms)   desvio(ms)      comparacoes    movimentacoes    prof.     ok
+1000      tradicional             0.0122       0.0028             8406             9448       13    sim
+1000      hibrido                 0.0104       0.0010            13309            13896        7    sim
+1000      hibrido_mediana3        0.0187       0.0007            21584            23864       14    sim
+5000      tradicional             0.0645       0.0087            53682            58532       16    sim
+5000      hibrido                 0.0508       0.0048            73657            75747       10    sim
+5000      hibrido_mediana3        0.0962       0.0060           116048           134168       23    sim
+10000     tradicional             0.1475       0.0264           117534           126980       17    sim
+10000     hibrido                 0.1179       0.0294           157657           161827       11    sim
+10000     hibrido_mediana3        0.2255       0.0244           256476           297696       26    sim
+50000     tradicional             0.7980       0.1555           706118           746212       20    sim
+50000     hibrido                 0.6264       0.0924           986408          1008796       14    sim
+50000     hibrido_mediana3        1.4126       0.1143          1651676          1911504       32    sim
+
+== Perfil: repetidos ==
+n         algoritmo            media(ms)   desvio(ms)      comparacoes    movimentacoes    prof.     ok
+1000      tradicional             0.0400       0.0056            13241            11000       28    sim
+1000      hibrido                 0.0311       0.0047            11143             9508       14    sim
+1000      hibrido_mediana3        0.0350       0.0033            10209             8559       11    sim
+5000      tradicional             0.2124       0.0146           164649            56678       77    sim
+5000      hibrido                 0.1837       0.0090           126849            45478       49    sim
+5000      hibrido_mediana3        0.1992       0.0152           130269            41544       47    sim
+10000     tradicional             0.5534       0.0420           576741           125698      139    sim
+10000     hibrido                 0.5128       0.0072           538941           114498      111    sim
+10000     hibrido_mediana3        0.5429       0.0451           550656            98602      108    sim
+50000     tradicional             6.2411       0.3483         12901138           635512      565    sim
+50000     hibrido                 6.2669       0.4261         12863338           624312      537    sim
+50000     hibrido_mediana3        6.5528       0.5660         12936054           542408      537    sim
+
+== Perfil: pior_caso ==
+n         algoritmo            media(ms)   desvio(ms)      comparacoes    movimentacoes    prof.     ok
+1000      tradicional             0.1727       0.0031           499500             3996     1000    sim
+1000      hibrido                 0.1717       0.0005           499300             4090      972    sim
+1000      hibrido_mediana3        0.0918       0.0017           250952             2150      486    sim
+5000      tradicional             4.2794       0.2920         12497500            19996     5000    sim
+5000      hibrido                 4.3176       0.5295         12497300            20090     4972    sim
+5000      hibrido_mediana3        2.2192       0.2784          6254952            10150     2486    sim
+10000     tradicional            17.8789       4.2848         49995000            39996    10000    sim
+10000     hibrido                16.8546       0.9410         49994800            40090     9972    sim
+10000     hibrido_mediana3        9.0901       2.8707         25009952            20150     4986    sim
+50000     tradicional           426.8071       8.5145       1249975000           199996    50000    sim
+50000     hibrido               431.3850      17.6324       1249974800           200090    49972    sim
+50000     hibrido_mediana3      215.4785       8.3949        625049952           100150    24986    sim
+
+Todas as ordenacoes foram validadas. Resultados gravados em benchmark.csv
